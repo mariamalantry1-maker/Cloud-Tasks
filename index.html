@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Tasks - إدارة المهام السحابية</title>
+
+    <!-- ربط ملف التصميم -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- خط عربي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- رأس الصفحة -->
+    <header class="header">
+        <div class="container header-content">
+
+            <div class="logo">
+                <span class="logo-icon">☁️</span>
+                <h2>Cloud Tasks</h2>
+            </div>
+
+            <div class="header-info">
+                <span class="cloud-status">
+                    <span class="status-dot"></span>
+                    التطبيق السحابي
+                </span>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container main-content">
+
+        <!-- الترحيب -->
+        <section class="welcome">
+            <div>
+                <h1>مرحباً بك في Cloud Tasks 👋</h1>
+                <p>نظّم مهامك اليومية واحفظها بأمان في السحابة.</p>
+            </div>
+
+            <div class="welcome-icon">🚀</div>
+        </section>
+
+        <!-- إحصائيات المهام -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📋</div>
+                <h3>إجمالي المهام</h3>
+                <p id="totalTasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <h3>المهام المكتملة</h3>
+                <p id="completedTasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <h3>المهام المتبقية</h3>
+                <p id="remainingTasks">0</p>
+            </div>
+
+        </section>
+
+        <!-- إضافة مهمة -->
+        <section class="task-section">
+
+            <div class="section-title">
+                <h2>➕ إضافة مهمة جديدة</h2>
+                <p>أدخل بيانات المهمة التي تريد إضافتها.</p>
+            </div>
+
+            <form id="taskForm">
+
+                <div class="form-group">
+                    <label for="taskTitle">اسم المهمة</label>
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="مثلاً: دراسة مادة الحوسبة السحابية"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDescription">وصف المهمة</label>
+                    <textarea
+                        id="taskDescription"
+                        placeholder="اكتب وصفاً مختصراً للمهمة..."
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="taskDate">تاريخ المهمة</label>
+                        <input type="date" id="taskDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskPriority">الأولوية</label>
+                        <select id="taskPriority">
+                            <option value="low">منخفضة</option>
+                            <option value="medium" selected>متوسطة</option>
+                            <option value="high">عالية</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="add-button">
+                    + إضافة المهمة
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- قائمة المهام -->
+        <section class="tasks-section">
+
+            <div class="tasks-heading">
+                <div>
+                    <h2>📝 قائمة مهامي</h2>
+                    <p>تابع مهامك وأنجز أعمالك.</p>
+                </div>
+            </div>
+
+            <!-- البحث والتصفية -->
+            <div class="filters">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="🔍 ابحث عن مهمة..."
+                >
+
+                <select id="filterTasks">
+                    <option value="all">جميع المهام</option>
+                    <option value="completed">المكتملة</option>
+                    <option value="pending">غير المكتملة</option>
+                </select>
+
+            </div>
+
+            <!-- عرض المهام -->
+            <div id="tasksList" class="tasks-list">
+
+                <div class="empty-state">
+                    <div>📭</div>
+                    <h3>لا توجد مهام حالياً</h3>
+                    <p>ابدأ بإضافة مهمتك الأولى!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- معلومات السحابة -->
+        <section class="cloud-info">
+
+            <div class="cloud-info-icon">☁️</div>
+
+            <div>
+                <h3>تخزين سحابي آمن</h3>
+                <p>
+                    يتم تجهيز التطبيق للاتصال بقاعدة بيانات
+                    Firebase لحفظ المهام والوصول إليها من أي جهاز.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->s
+    <footer class="footer">
+        <p>© 2026 Cloud Tasks - مشروع الحوسبة السحابية</p>
+        <p>تم تطوير التطبيق لإدارة المهام اليومية بسهولة.</p>
+    </footer>
+
+    <!-- ربط ملف JavaScript -->
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
